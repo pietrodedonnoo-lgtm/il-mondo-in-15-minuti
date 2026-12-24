@@ -1,0 +1,36 @@
+
+name: Genera podcast quotidiano
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 5 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  genera-audio:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Scarica il repository
+        uses: actions/checkout@v4
+
+      - name: Configura Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installa Piper
+        run: |
+          python -m pip install --upgrade pip
+          pip install piper-tts
+
+      - name: Crea cartella audio
+        run: mkdir -p docs/audio
+
+      - name: Verifica configurazione
+        run: |
+          echo "Ambiente pronto per generare il podcast."
+          echo "La generazione dell'audio sarà configurata nel passaggio successivo."
