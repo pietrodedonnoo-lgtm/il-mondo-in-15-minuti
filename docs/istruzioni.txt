@@ -1,0 +1,17 @@
+IL MONDO IN 15 MINUTI
+
+Progetto di podcast quotidiano in lingua italiana.
+
+Obiettivo:
+Creare un briefing audio quotidiano di circa 15 minuti.
+
+Argomenti:
+- Economia e finanza
+- Politica e geopolitica
+- Intelligenza artificiale e tecnologia
+- Società
+- Scienza e cultura
+
+Obiettivo tecnico:
+Generazione automatica di un file audio MP3
+e pubblicazione attraverso un player web.
