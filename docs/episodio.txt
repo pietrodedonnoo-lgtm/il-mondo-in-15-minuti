@@ -1,0 +1,3 @@
+Benvenuti a Il mondo in 15 minuti.
+Questa è la prima prova del nostro sistema automatico di generazione audio.
+Se riuscite ad ascoltare questa registrazione, significa che il sistema funziona.
