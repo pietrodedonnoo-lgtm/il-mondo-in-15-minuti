@@ -1,7 +1,10 @@
 IL MONDO IN 15 MINUTI — USO OGNI MATTINA
 
 Cosa fa il progetto
-ChatGPT prepara il copione. Quando salvi il copione nel repository, GitHub genera un MP3 con voce italiana, pubblica la puntata e aggiorna player e archivio. Il progetto usa GitHub Pages, GitHub Actions e Piper: non richiede API o servizi a pagamento.
+ChatGPT prepara il copione. Quando salvi il copione nel repository, GitHub genera un MP3 con la voce italiana Serena (Piper), pubblica la puntata e aggiorna player e archivio. Il progetto usa GitHub Pages, GitHub Actions e Piper: non richiede API o servizi a pagamento.
+
+Voce
+Il generatore usa it_IT-serena-medium, una voce sintetica italiana con licenza CC BY 4.0. Attribuzione: Committa, https://huggingface.co/committa/it_IT-serena-medium.
 
 Ogni mattina
 1. Chiedi a ChatGPT: «Prepara il copione di oggi per Il mondo in 15 minuti. Cerca le notizie più importanti aggiornate a oggi, usa fonti affidabili e distingui fatti e commenti. Prepara un testo parlato in italiano di circa 1.800–2.000 parole, chiaro e naturale, con apertura, 4–5 notizie spiegate, contesto e chiusura. Dammi solo il copione da leggere, senza titoli tecnici, link, note o bibliografia.»

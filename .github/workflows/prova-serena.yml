@@ -1,0 +1,44 @@
+name: Prova voce Serena
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica il progetto
+        uses: actions/checkout@v4
+
+      - name: Configura Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installa strumenti audio
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install piper-tts
+
+      - name: Scarica Serena
+        run: python -m piper_tts.download_voices it_IT-serena-medium
+
+      - name: Genera la prova
+        run: |
+          python -m piper_tts -m it_IT-serena-medium -f prova-serena.wav --input-file docs/episodio.txt
+          ffmpeg -y -i prova-serena.wav -codec:a libmp3lame -b:a 64k prova-serena.mp3
+
+      - name: Pubblica la prova audio
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view prova-serena >/dev/null 2>&1; then
+            gh release upload prova-serena prova-serena.mp3 --clobber
+            gh release edit prova-serena --title "Prova voce Serena" --notes "Voce it_IT-serena-medium (Committa), licenza CC BY 4.0. https://huggingface.co/committa/it_IT-serena-medium"
+          else
+            gh release create prova-serena prova-serena.mp3 --title "Prova voce Serena" --notes "Voce it_IT-serena-medium (Committa), licenza CC BY 4.0. https://huggingface.co/committa/it_IT-serena-medium"
+          fi

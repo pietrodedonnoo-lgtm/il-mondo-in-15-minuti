@@ -29,11 +29,11 @@ jobs:
           python -m pip install piper-tts
 
       - name: Scarica la voce italiana
-        run: python -m piper_tts.download_voices it_IT-paola-medium
+        run: python -m piper_tts.download_voices it_IT-serena-medium
 
       - name: Genera l'audio
         run: |
-          python -m piper_tts -m it_IT-paola-medium -f puntata.wav --input-file docs/episodio.txt
+          python -m piper_tts -m it_IT-serena-medium -f puntata.wav --input-file docs/episodio.txt
           ffmpeg -y -i puntata.wav -codec:a libmp3lame -b:a 64k ultima-puntata.mp3
           cp ultima-puntata.mp3 episodio-$(date -u +%F).mp3
 
