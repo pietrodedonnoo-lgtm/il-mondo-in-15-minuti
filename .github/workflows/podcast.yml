@@ -1,20 +1,20 @@
-
-name: Genera podcast quotidiano
+name: Pubblica episodio del podcast
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/episodio.txt"
   workflow_dispatch:
-  schedule:
-    - cron: "0 5 * * *"
 
 permissions:
   contents: write
 
 jobs:
-  genera-audio:
+  pubblica:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Scarica il repository
+      - name: Scarica il progetto
         uses: actions/checkout@v4
 
       - name: Configura Python
@@ -22,15 +22,46 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Installa Piper
+      - name: Installa strumenti audio
         run: |
-          python -m pip install --upgrade pip
-          pip install piper-tts
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install piper-tts
 
-      - name: Crea cartella audio
-        run: mkdir -p docs/audio
+      - name: Scarica la voce italiana
+        run: python -m piper_tts.download_voices it_IT-paola-medium
 
-      - name: Verifica configurazione
+      - name: Genera l'audio
         run: |
-          echo "Ambiente pronto per generare il podcast."
-          echo "La generazione dell'audio sarà configurata nel passaggio successivo."
+          python -m piper_tts -m it_IT-paola-medium -f puntata.wav --input-file docs/episodio.txt
+          ffmpeg -y -i puntata.wav -codec:a libmp3lame -b:a 64k ultima-puntata.mp3
+          cp ultima-puntata.mp3 episodio-$(date -u +%F).mp3
+
+      - name: Pubblica l'audio e aggiorna l'archivio
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DATA=$(date -u +%F)
+          TAG="episodio-$DATA"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" ultima-puntata.mp3 episodio-$DATA.mp3 --clobber
+            gh release edit "$TAG" --title "Puntata del $DATA" --notes "Episodio generato dal copione approvato nel repository." --latest
+          else
+            gh release create "$TAG" ultima-puntata.mp3 episodio-$DATA.mp3 --title "Puntata del $DATA" --notes "Episodio generato dal copione approvato nel repository." --latest
+          fi
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from datetime import date
+          today = date.today().isoformat()
+          path = Path("docs/episodi.json")
+          episodes = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+          episodes = [e for e in episodes if e["date"] != today]
+          episodes.insert(0, {"date": today, "tag": f"episodio-{today}"})
+          path.write_text(json.dumps(episodes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/episodi.json
+          git commit -m "Aggiorna archivio podcast $DATA" || true
+          git push
