@@ -1,17 +1,16 @@
-IL MONDO IN 15 MINUTI
+IL MONDO IN 15 MINUTI — USO OGNI MATTINA
 
-Progetto di podcast quotidiano in lingua italiana.
+Cosa fa il progetto
+ChatGPT prepara il copione. Quando salvi il copione nel repository, GitHub genera un MP3 con voce italiana, pubblica la puntata e aggiorna player e archivio. Il progetto usa GitHub Pages, GitHub Actions e Piper: non richiede API o servizi a pagamento.
 
-Obiettivo:
-Creare un briefing audio quotidiano di circa 15 minuti.
+Ogni mattina
+1. Chiedi a ChatGPT: «Prepara il copione di oggi per Il mondo in 15 minuti. Cerca le notizie più importanti aggiornate a oggi, usa fonti affidabili e distingui fatti e commenti. Prepara un testo parlato in italiano di circa 1.800–2.000 parole, chiaro e naturale, con apertura, 4–5 notizie spiegate, contesto e chiusura. Dammi solo il copione da leggere, senza titoli tecnici, link, note o bibliografia.»
+2. Controlla il copione. Puoi chiedere a ChatGPT di correggere o accorciare i passaggi prima della pubblicazione.
+3. Nel repository GitHub apri docs/episodio.txt, premi la matita, sostituisci tutto il testo con il nuovo copione e scegli “Commit changes” direttamente su main.
+4. Apri la scheda Actions del repository. Il flusso “Pubblica episodio del podcast” parte da solo. Aspetta che risulti completato.
+5. Apri il sito e premi play. L’archivio viene aggiornato insieme alla puntata.
 
-Argomenti:
-- Economia e finanza
-- Politica e geopolitica
-- Intelligenza artificiale e tecnologia
-- Società
-- Scienza e cultura
+Nota importante
+Il repository e il sito sono pubblici: il copione e l’audio pubblicati saranno visibili a tutti. ChatGPT non invia automaticamente il testo al repository con il piano attuale; il passaggio 3 è necessario. La generazione dell’audio è automatica e gratuita, ma parte dopo il tuo salvataggio.
 
-Obiettivo tecnico:
-Generazione automatica di un file audio MP3
-e pubblicazione attraverso un player web.
+La durata dipende dalla voce e dalla velocità di lettura. Se l’audio viene troppo corto, chiedi un copione più lungo; se supera i 15 minuti, chiedine uno più breve.
